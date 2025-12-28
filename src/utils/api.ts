@@ -1,4 +1,4 @@
-import { PROJECT_ID, PUBLIC_ANON_KEY } from "./supabase/info";
+import { PROJECT_ID, PUBLIC_ANON_KEY } from "../../utils/supabase/info";
 
 const base = `https://${PROJECT_ID}.supabase.co/functions/v1`;
 

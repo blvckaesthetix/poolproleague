@@ -40,7 +40,7 @@ export function HomePage() {
 
   const fetchData = async () => {
     try {
-      const { PROJECT_ID, PUBLIC_ANON_KEY } = await import('../../utils/supabase/info');
+      const { PROJECT_ID, PUBLIC_ANON_KEY } = await import('../../../utils/supabase/info');
       
       const [tournamentsRes, leaderboardRes] = await Promise.all([
         fetch(`https://${PROJECT_ID}.supabase.co/functions/v1/make-server-69541524/tournaments`, {

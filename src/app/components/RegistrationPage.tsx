@@ -40,52 +40,22 @@ export function RegistrationPage() {
     };
 
     try {
-// Use env-backed Supabase config
-      import('../../utils/supabase/info').then(({ PROJECT_ID, PUBLIC_ANON_KEY }) => {
-        return fetch(`https://${PROJECT_ID}.supabase.co/functions/v1/make-server-69541524/register`, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${PUBLIC_ANON_KEY}`
-          },
-          body: JSON.stringify(payload)
-        });
-      }).then(async (r: any) => {
-        const data = await r.json();
-        if (!r.ok) {
-          setError(data?.error || "Registration failed");
-          return;
-        }
+      // Use env-backed Supabase config (await the module so we handle errors and ensure proper flow)
+      const { PROJECT_ID, PUBLIC_ANON_KEY } = await import('../../../utils/supabase/info');
 
-        // Success: open WhatsApp with prefilled message (rest of flow unchanged)
-        const messageLines = [
-          "PoolProLeague Registration",
-          `Name: ${payload.name}`,
-          `Team: ${payload.team}`,
-          `Email: ${payload.email}`,
-          `Phone: ${payload.phone}`,
-          ...(payload.paymentReference && payload.paymentReference.trim() !== "" ? [`Payment Ref: ${payload.paymentReference}`] : []),
-          "",
-          "For enquiries call: +27 77 443 6682"
-        ];
+      if (!PROJECT_ID || !PUBLIC_ANON_KEY) {
+        setError("Server configuration error. Please contact the administrator.");
+        return;
+      }
 
-        const message = messageLines.join('\n');
-        const whatsappNumber = "27693930191"; // +27 69 393 0191
-        const waUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
-        try {
-          window.open(waUrl, "_blank");
-        } catch (err) {
-          window.location.href = waUrl;
-        }
-
-        setSubmitted(true);
-        setFormData({ name: "", team: "", email: "", phone: "", paymentReference: "", agreeToTerms: false });
-      }).catch((error) => {
-        console.error("Error submitting registration:", error);
-        setError("Failed to submit registration");
-      }).finally(() => setIsSubmitting(false));
-
-      // Exit early - rest of function replaced by async chain above
+      const response = await fetch(`https://${PROJECT_ID}.supabase.co/functions/v1/make-server-69541524/register`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${PUBLIC_ANON_KEY}`
+        },
+        body: JSON.stringify(payload)
+      });
 
       const data = await response.json();
 
@@ -116,7 +86,7 @@ export function RegistrationPage() {
       }
 
       setSubmitted(true);
-      setFormData({ name: "", team: "", email: "", phone: "", paymentReference: "" });
+      setFormData({ name: "", team: "", email: "", phone: "", paymentReference: "", agreeToTerms: false });
     } catch (error) {
       console.error("Error submitting registration:", error);
       setError("Failed to submit registration");
@@ -216,7 +186,7 @@ export function RegistrationPage() {
 
                   <li>
                     <strong>Data &amp; Privacy</strong>
-                    <div className="text-sm text-muted-foreground">Personal information collected during registration (name, email, phone, payment info) is used solely for tournament administration and is <strong>not shared with third parties</strong>, except for processing payments or official tournament administration. Participants can request deletion of their personal data by contacting <a className="underline" href="mailto:poolproleague@gmail.com">poolproleague@gmail.com</a>.</div>
+                    <div className="text-sm text-muted-foreground">Personal information collected during registration (name, email, phone, payment info) is used solely for tournament administration and is <strong>not shared with third parties</strong>, except for processing payments or official tournament administration. Participants can request deletion of their personal data by contacting <a className="underline" href="mailto:info.poolproleague@gmail.com">info.poolproleague@gmail.com</a>.</div>
                   </li>
 
                   <li>

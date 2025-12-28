@@ -17,7 +17,7 @@ export function Footer() {
             <div className="space-y-3">
               <div className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors cursor-pointer">
                 <Mail className="w-4 h-4" />
-                <span>poolproleague@gmail.com</span>
+                <span>info.poolproleague@gmail.com</span>
               </div>
               <div className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors cursor-pointer">
                 <Phone className="w-4 h-4" />

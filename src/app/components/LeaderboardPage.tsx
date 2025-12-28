@@ -19,7 +19,7 @@ export function LeaderboardPage() {
 
   const fetchLeaderboard = async () => {
     try {
-      const { PROJECT_ID, PUBLIC_ANON_KEY } = await import('../../utils/supabase/info');
+      const { PROJECT_ID, PUBLIC_ANON_KEY } = await import('../../../utils/supabase/info');
       const response = await fetch(
         `https://${PROJECT_ID}.supabase.co/functions/v1/make-server-69541524/leaderboard`,
         {
